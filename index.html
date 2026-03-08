@@ -1,0 +1,410 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开谷集成一体机v1.2</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <svg class="svg-icon-sprite" aria-hidden="true" focusable="false">
+        <symbol id="icon-heart" viewBox="0 0 24 24">
+            <path
+                d="M12 21s-6.2-3.6-8.6-7C1.7 11.6 2 8 4.7 6.5c2.3-1.3 4.5-.5 5.9 1.2.7.8 1.8.8 2.5 0 1.4-1.7 3.6-2.5 5.9-1.2 2.7 1.5 3 5.1 1.3 7.5C18.2 17.4 12 21 12 21z"
+                fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="icon-save" viewBox="0 0 24 24">
+            <path d="M4 4h12l4 4v12H4z" />
+            <path d="M8 4v6h8V4" />
+            <rect x="8" y="14" width="8" height="6" rx="1" />
+        </symbol>
+        <symbol id="icon-folder" viewBox="0 0 24 24">
+            <path d="M3.5 7.5h6l2 2h9v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" />
+            <path d="M3.5 7.5V6a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v1.5" />
+        </symbol>
+        <symbol id="icon-refresh" viewBox="0 0 24 24">
+            <path d="M20 6v5h-5" />
+            <path d="M4 18v-5h5" />
+            <path d="M19 11a7 7 0 0 0-12-3L4 11" />
+            <path d="M5 13a7 7 0 0 0 12 3l3-3" />
+        </symbol>
+        <symbol id="icon-sync" viewBox="0 0 24 24">
+            <circle cx="12" cy="5" r="2" fill="currentColor" stroke="none" />
+            <circle cx="5" cy="19" r="2" fill="currentColor" stroke="none" />
+            <circle cx="19" cy="19" r="2" fill="currentColor" stroke="none" />
+            <path d="M12 7v5" />
+            <path d="M12 12l-7 5" />
+            <path d="M12 12l7 5" />
+        </symbol>
+        <symbol id="icon-export" viewBox="0 0 24 24">
+            <path d="M12 4v10" />
+            <path d="M8 10l4 4 4-4" />
+            <path d="M5 15v5h14v-5" />
+        </symbol>
+        <symbol id="icon-spark" viewBox="0 0 24 24">
+            <path d="M12 2v4" />
+            <path d="M12 18v4" />
+            <path d="M2 12h4" />
+            <path d="M18 12h4" />
+            <path d="M5 5l2.8 2.8" />
+            <path d="M16.2 16.2 19 19" />
+            <path d="M19 5l-2.8 2.8" />
+            <path d="M5 19l2.8-2.8" />
+        </symbol>
+        <symbol id="icon-clipboard" viewBox="0 0 24 24">
+            <rect x="6" y="5" width="12" height="16" rx="2" />
+            <path d="M9 5.5v-1A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5v1" />
+            <path d="M9 11h6" />
+            <path d="M9 15h6" />
+        </symbol>
+        <symbol id="icon-rocket" viewBox="0 0 24 24">
+            <path
+                d="M14.5 3.5c3.5 1 5.5 4 6 7.5-2.8.7-5.2 2.3-7.1 4.2-1.9 1.9-3.5 4.3-4.2 7.1-3.5-.5-6.5-2.5-7.5-6 1.8-1.1 3.4-2.5 4.8-3.9 1.4-1.4 2.8-3 3.9-4.8z" />
+            <circle cx="14.5" cy="9.5" r="1.8" />
+            <path d="M7 15l-2 4 4-2" />
+        </symbol>
+    </svg>
+
+    <div class="container">
+        <h1 id="main-title">开谷集成一体机
+            <span class="icon-inline title-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                    <use href="#icon-heart"></use>
+                </svg></span>
+        </h1>
+        <p class="footer-credit" style="margin-top: -10px; margin-bottom: 10px;">All by Keichi, Claude & Gemini</p>
+        <p id="version-info"
+            style="text-align: center; color: var(--light-text-color); font-size: 0.9em; margin-top: -5px; margin-bottom: 15px;">
+            v1.2</p>
+
+        <div class="action-buttons">
+            <button id="archive-button" onclick="archiveData()"><span class="icon-inline" aria-hidden="true"><svg
+                        viewBox="0 0 24 24">
+                        <use href="#icon-save"></use>
+                    </svg></span>存储档案</button>
+            <button id="load-button" onclick="showLoadModal()"><span class="icon-inline" aria-hidden="true"><svg
+                        viewBox="0 0 24 24">
+                        <use href="#icon-folder"></use>
+                    </svg></span>读取档案</button>
+            <button id="reset-button" onclick="resetCurrentSlotData()"><span class="icon-inline" aria-hidden="true"><svg
+                        viewBox="0 0 24 24">
+                        <use href="#icon-refresh"></use>
+                    </svg></span>重置数据</button>
+            <button id="data-sync-button" onclick="showDataSyncModal()"><span class="icon-inline" aria-hidden="true"><svg
+                        viewBox="0 0 24 24">
+                        <use href="#icon-sync"></use>
+                    </svg></span>数据互通</button>
+            <button id="export-table-button" onclick="showExportOptions()"><span class="icon-inline" aria-hidden="true"><svg
+                        viewBox="0 0 24 24">
+                        <use href="#icon-export"></use>
+                    </svg></span>导出表格</button>
+            <button id="table-search-button" onclick="showTableSearchModal()"><span class="icon-inline" aria-hidden="true"><svg
+                        viewBox="0 0 24 24">
+                        <use href="#icon-clipboard"></use>
+                    </svg></span>排表检索</button>
+        </div>
+
+        <p id="current-slot-display"
+            style="color: var(--primary-color); font-size: 0.9em; font-weight: bold; margin-bottom: 2px; text-align: left;">
+            当前存档: -</p>
+        <p id="last-auto-save-time"
+            style="color: var(--light-text-color); font-size: 0.9em; font-style: italic; margin-bottom: 10px; text-align: left;">
+            上次自动保存时间: 尚未自动保存</p>
+        <p
+            style="color: var(--light-text-color); font-size: 0.8em; font-style: italic; margin-top: -8px; margin-bottom: 10px; text-align: left;">
+            PS：数据存储在你的浏览器本地，不会进行云端上传，请注意保存噢</p>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('calculator-section')">① 计算器</button>
+            <button class="tab-button" onclick="showTab('tables-section')">② 排表</button>
+            <button class="tab-button" onclick="showTab('remaining-section')">③ 余量</button>
+            <button class="tab-button" onclick="showTab('summary-section')">④ 肾表</button>
+        </div>
+
+        <section id="calculator-section" class="card tab-content active">
+            <h2>【计算器】</h2>
+            <div class="calculator-grid">
+                <div class="calc-section">
+                    <h3>本次开谷</h3>
+                    <p class="info-text" style="margin-bottom: 15px;">具体参数在对应的排表处修改୧( ॑ധ ॑)୨</p>
+                    <div class="input-group"><label id="postcard-price-label">皮肤明信片 - 价格</label><span
+                            id="postcard-price-display" class="display-field">28</span></div>
+                    <div class="input-group"><label id="postcard-sets-label">皮肤明信片 - 配数</label><span
+                            id="postcard-sets-display" class="display-field">0</span></div>
+                    <hr>
+                    <div class="input-group"><label id="resume-price-label">人事部简历 - 价格</label><span
+                            id="resume-price-display" class="display-field">24</span></div>
+                    <div class="input-group"><label id="resume-sets-label">人事部简历 - 配数</label><span
+                            id="resume-sets-display" class="display-field">0</span></div>
+                    <hr>
+                    <div class="input-group"><label id="pass1-price-label">通行证A - 价格</label><span
+                            id="pass1-price-display" class="display-field">350</span></div>
+                    <div class="input-group"><label id="pass1-sets-label">通行证A - 盒数</label><span id="pass1-sets-display"
+                            class="display-field">0</span></div>
+                    <hr>
+                    <div class="input-group"><label id="pass2-price-label">通行证B - 价格</label><span
+                            id="pass2-price-display" class="display-field">350</span></div>
+                    <div class="input-group"><label id="pass2-sets-label">通行证B - 盒数</label><span id="pass2-sets-display"
+                            class="display-field">0</span></div>
+                    <hr>
+                    <div class="input-group"><label id="sticker-price-label">贴纸 - 价格</label><span
+                            id="sticker-price-display" class="display-field">20</span></div>
+                    <div class="input-group"><label id="sticker-sets-label">贴纸 - 包数</label><span
+                            id="sticker-sets-display" class="display-field">0</span></div>
+
+                    <div id="dynamic-items-opening-display">
+                        <!-- Dynamically added item displays will go here -->
+                    </div>
+                    <hr>
+                    <p>单领总额: <span id="single-item-total" class="result-field">0.00</span> 元</p>
+                    <p>通行证外总额: <span id="total-excluding-pass" class="result-field">0.00</span> 元</p>
+                    <p>折前总额: <span id="total-before-discount" class="result-field">0.00</span> 元</p>
+                    <p>折后总额: <span id="total-after-discount" class="final-result">0.00</span> 元</p>
+                </div>
+
+                <div class="calc-section">
+                    <h3>特典相关</h3>
+                    <div class="input-group"><label>一档特典 (下单即得) - 价值</label><input type="number" id="bonus1-value"
+                            value="5"></div>
+                    <div class="input-group"><label>二档特典 - 门槛 (满 X 元)</label><input type="number" id="bonus2-threshold"
+                            value="219"></div>
+                    <div class="input-group"><label>二档特典 - 价值</label><input type="number" id="bonus2-value" value="20">
+                    </div>
+                    <div class="input-group"><label><input type="checkbox" id="enable-bonus3" onchange="toggleBonus3()">
+                            启用三档特典</label></div>
+                    <div id="bonus3-section" style="display:none;">
+                        <div class="input-group"><label>三档特典 - 门槛 (满 X 元)</label><input type="number"
+                                id="bonus3-threshold" value="500"></div>
+                        <div class="input-group"><label>三档特典 - 价值</label><input type="number" id="bonus3-value"
+                                value="0"></div>
+                    </div>
+                    <hr>
+                    <p>获得一档特典: <span id="bonus1-count" class="result-field">0</span> 份</p>
+                    <p>获得二档特典: <span id="bonus2-count" class="result-field">0</span> 份</p>
+                    <p>获得三档特典: <span id="bonus3-count" class="result-field">0</span> 份</p>
+                    <p>特典总价值: <span id="bonus-total-value" class="final-result">0.00</span> 元</p>
+                    <hr>
+                    <p class="info-text" style="color: #4a6a86; font-style: italic;">
+                        下单方案和特典份数仅供参考（可能不是最优方案），请务必自行核对和二次确认特典份数，不要过于相信笨笨AI喵QAQ</p>
+                    <div class="input-group"><label>自定义一档份数 (留空则按方案)</label><input type="number"
+                            id="bonus1-count-manual" placeholder="-" min="0"></div>
+                    <div class="input-group"><label>自定义二档份数 (留空则按方案)</label><input type="number"
+                            id="bonus2-count-manual" placeholder="-" min="0"></div>
+                    <div id="bonus3-manual-section" style="display:none;">
+                        <div class="input-group"><label>自定义三档份数 (留空则按方案)</label><input type="number"
+                                id="bonus3-count-manual" placeholder="-" min="0"></div>
+                    </div>
+                    <div id="bonus-gap-info" class="info-text"></div>
+                </div>
+
+                <div class="calc-section">
+                    <h3>其他折扣</h3>
+                    <div class="input-group"><label>每满 X 元减 Y 元 (平台券)</label>每满 <input type="number"
+                            id="manjian-threshold" value="300" style="width: 60px;"> 减 <input type="number"
+                            id="manjian-value" value="50" style="width: 60px;"></div>
+                    <div class="input-group"><label>88VIP 折扣 (不填为1，按实付计算)</label><input type="number" id="vip-discount"
+                            placeholder="例如: 0.95" step="0.01"></div>
+                    <div class="input-group"><label>购物金 折扣 (不填为1，最终计算)</label><input type="number" id="gold-discount"
+                            placeholder="例如: 0.9" step="0.01"></div>
+                    <div id="extra-discounts"></div>
+                    <button onclick="addExtraDiscount()">增加备用折扣</button>
+                    <hr>
+                    <div class="input-group"><label>满300-20优惠券 (张数)</label><input type="number" id="coupon-300-20"
+                            value="0" min="0"></div>
+                    <div class="input-group"><label>满200-10优惠券 (张数)</label><input type="number" id="coupon-200-10"
+                            value="0" min="0"></div>
+                    <div id="extra-coupons"></div>
+                    <button onclick="addExtraCoupon()">增加备用优惠券</button>
+                    <p class="info-text" style="color: var(--accent-color); font-weight: bold; margin-top: 10px;">
+                        【只填写能用的，会直接计入折扣！】</p>
+                </div>
+
+                <div class="calc-section full-width">
+                    <h3>最终折扣 <span class="tooltip-trigger" data-tooltip-target="final-discount-tooltip">?</span></h3>
+                    <div class="tooltip-content" id="final-discount-tooltip"></div>
+                    <p>计算出的最终折扣: <span id="final-discount-rate" class="final-result">N/A</span></p>
+                    <div class="input-group" style="margin-top: 10px; margin-bottom: 20px;">
+                        <label for="custom-final-discount">自定义最终折扣 (例如: 0.5)</label>
+                        <input type="number" id="custom-final-discount" placeholder="留空则按计算结果" step="0.0001"
+                            oninput="calculateAll()">
+                    </div>
+                    <p><span id="final-postcard-name-display">皮肤明信片</span>均价: <span id="final-postcard-price"
+                            class="result-field">0.00</span> 元</p>
+                    <p><span id="final-resume-name-display">人事部简历</span>均价: <span id="final-resume-price"
+                            class="result-field">0.00</span> 元</p>
+                    <p><span id="final-pass1-name-display">通行证A</span>均价: <span id="final-pass1-price"
+                            class="result-field">0.00</span> 元</p>
+                    <p><span id="final-pass2-name-display">通行证B</span>均价: <span id="final-pass2-price"
+                            class="result-field">0.00</span> 元</p>
+                    <p><span id="final-sticker-name-display">贴纸</span>均价 (张): <span id="final-sticker-single-price"
+                            class="result-field">0.00</span> 元</p>
+                    <p><span id="final-sticker-pair-name-display">贴纸</span>均价 (对): <span id="final-sticker-pair-price"
+                            class="result-field">0.00</span> 元</p>
+                    <div id="dynamic-items-final-discount-display">
+                        <!-- Dynamically added item final prices will go here -->
+                    </div>
+                </div>
+
+                <div class="calc-section full-width">
+                    <h3>下单方案 <span class="tooltip-trigger" data-tooltip-target="order-plan-tooltip">?</span></h3>
+                    <div class="tooltip-content" id="order-plan-tooltip"></div>
+                    <div class="input-group"><label>包邮门槛 (元)</label><input type="number" id="free-shipping-threshold"
+                            value="99"></div>
+                    <div class="input-group"><label>邮费 (元)</label><input type="number" id="shipping-fee" value="8">
+                    </div>
+                    <button onclick="calculateAll(); calculateSummary();"><span class="icon-inline"
+                            aria-hidden="true"><svg viewBox="0 0 24 24">
+                                <use href="#icon-spark"></use>
+                            </svg></span>点击生成/更新最佳方案</button>
+                    <div class="copy-button-container">
+                        <button class="copy-button" onclick="copyToClipboard('order-plan-output', this)"><span
+                                class="icon-inline" aria-hidden="true"><svg viewBox="0 0 24 24">
+                                    <use href="#icon-clipboard"></use>
+                                </svg></span>复制</button>
+                        <div id="order-plan-output">请先填写上方信息，然后点击按钮生成方案...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tables-section" class="card tab-content">
+            <h2>【排表】</h2>
+            <div class="tabs" id="item-tabs"></div>
+            <div id="item-tables-container"></div>
+        </section>
+        <section id="remaining-section" class="card tab-content">
+            <h2>【余量】</h2>
+            <button onclick="updateRemainingTable()"><span class="icon-inline" aria-hidden="true"><svg
+                        viewBox="0 0 24 24">
+                        <use href="#icon-refresh"></use>
+                    </svg></span>更新余量</button>
+            <div class="copy-button-container">
+                <button class="copy-button" onclick="copyToClipboard('remaining-output', this)"><span class="icon-inline"
+                        aria-hidden="true"><svg viewBox="0 0 24 24">
+                            <use href="#icon-clipboard"></use>
+                        </svg></span>复制</button>
+                <div id="remaining-output" style="margin-top: 20px;">
+                    <p style="color: var(--light-text-color); text-align: center; font-style: italic;">点击上方按钮更新余量表格...
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <section id="summary-section" class="card tab-content">
+            <h2>【肾表】</h2>
+            <button onclick="calculateSummary()"><span class="icon-inline" aria-hidden="true"><svg
+                        viewBox="0 0 24 24">
+                        <use href="#icon-rocket"></use>
+                    </svg></span>计算总肾表 & 总排表</button>
+            <div class="calculator-grid">
+                <div class="calc-section">
+                    <h3>总肾表</h3>
+                    <div class="copy-button-container">
+                        <button class="copy-button" onclick="copyToClipboard('total-bill-output', this)"><span
+                                class="icon-inline" aria-hidden="true"><svg viewBox="0 0 24 24">
+                                    <use href="#icon-clipboard"></use>
+                                </svg></span>复制</button>
+                        <div id="total-bill-output">点击按钮计算...</div>
+                    </div>
+                </div>
+                <div class="calc-section">
+                    <h3>总排表</h3>
+                    <div class="copy-button-container">
+                        <button class="copy-button" onclick="copyToClipboard('total-items-output', this)"><span
+                                class="icon-inline" aria-hidden="true"><svg viewBox="0 0 24 24">
+                                    <use href="#icon-clipboard"></use>
+                                </svg></span>复制</button>
+                        <div id="total-items-output">点击按钮计算...</div>
+                    </div>
+                </div>
+
+                <!-- QR Code Uploader Start -->
+                <div class="calc-section">
+                    <h3>肾码</h3>
+                    <div id="qr-code-container">
+                        <p id="qr-code-placeholder" onclick="document.getElementById('qr-code-input').click()">
+                            请在这里传肾码喵₍₍ ᕕ(´ ω` )ᕗ⁾⁾</p>
+                        <div id="qr-image-preview-container"></div>
+                    </div>
+                    <input type="file" id="qr-code-input" accept="image/*" multiple onchange="handleQrCodeUpload(event)"
+                        style="display: none;">
+                    <button onclick="document.getElementById('qr-code-input').click()">上传图片</button>
+                    <button id="clear-qr-codes-btn" onclick="clearQrCodes()"
+                        style="display: none; background-color: var(--accent-color);">清空图片</button>
+                </div>
+                <!-- QR Code Uploader End -->
+                <div class="calc-section full-width">
+                    <h3>肾额核对</h3>
+                    <div id="check-total-output">
+                        <p>应当收肾 (折后总额+特典总价值): <span id="expected-total" class="result-field">0.00</span> 元</p>
+                        <p>实际收肾 (团员总计): <span id="actual-total" class="result-field">0.00</span> 元</p>
+                        <p id="check-diff" class="info-text"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <p class="footer-credit">All by Keichi, Claude & Gemini</p>
+
+        <div id="export-options-modal">
+            <h3>选择导出内容 (Excel)</h3>
+            <button class="modal-button" onclick="exportCalculatorData(); hideExportOptions();">导出①计算器</button>
+            <button class="modal-button" onclick="exportTablesData(); hideExportOptions();">导出②排表</button>
+            <button class="modal-button" onclick="exportSummaryData(); hideExportOptions();">导出③肾表</button>
+            <button class="modal-button" onclick="exportAllData(); hideExportOptions();">导出全部</button>
+            <button class="modal-button cancel-button" onclick="hideExportOptions();">取消</button>
+        </div>
+
+        <div id="data-sync-modal">
+            <h3>数据互通</h3>
+            <button class="modal-button" onclick="exportAllDataAsJson(); hideDataSyncModal();">导出全部数据 (JSON)</button>
+            <input type="file" id="json-import-file" accept=".json" style="display: none;"
+                onchange="handleJsonFileImport(event)">
+            <button class="modal-button" onclick="document.getElementById('json-import-file').click();">导入数据
+                (JSON)</button>
+            <button class="modal-button cancel-button" onclick="hideDataSyncModal();">取消</button>
+        </div>
+
+        <div id="load-modal">
+            <h3>选择要读取的档案</h3>
+            <div id="load-modal-list">
+                <!-- Archive list will be generated here -->
+            </div>
+            <button class="modal-button cancel-button" onclick="hideLoadModal()">取消</button>
+        </div>
+
+        <div id="table-search-modal">
+            <h3>排表检索（跨档案）</h3>
+            <div class="input-group">
+                <label for="table-search-input">检索ID（精准匹配名字文本）</label>
+                <input type="text" id="table-search-input" placeholder="例如：小明">
+            </div>
+            <button class="modal-button" onclick="runTableSearch()">开始检索</button>
+            <div id="table-search-result"></div>
+            <button class="modal-button cancel-button" onclick="hideTableSearchModal()">关闭</button>
+        </div>
+
+    </div>
+
+    <script src="js/state.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/qr.js"></script>
+    <script src="js/tables.js"></script>
+    <script src="js/order_planner.js"></script>
+    <script src="js/calc_inputs.js"></script>
+    <script src="js/calc_pricing.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/summary.js"></script>
+    <script src="js/persistence.js"></script>
+    <script src="js/export.js"></script>
+    <script src="js/archive_search.js"></script>
+    <script src="js/autocomplete.js"></script>
+    <script src="js/init.js"></script>
+    <div id="autocomplete-suggestions"></div>
+</body>
+
+</html>
