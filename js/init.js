@@ -129,6 +129,9 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
             }
             setupAutocomplete();
+            if (typeof initSupabaseAuth === 'function') {
+                initSupabaseAuth();
+            }
             // 新增：处理肾码图片点击显示/隐藏删除按钮的逻辑
             document.addEventListener('click', (e) => {
                 const clickedWrapper = e.target.closest('.qr-image-wrapper');
