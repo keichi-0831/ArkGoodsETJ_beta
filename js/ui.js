@@ -73,3 +73,44 @@
             if (!modal) return;
             modal.style.display = 'none';
         }
+
+        /* 移动端：云端账号与同步面板折叠/展开 */
+        function toggleAuthPanel() {
+            const panel = document.querySelector('.auth-panel');
+            if (!panel) return;
+            const body = panel.querySelector('.auth-panel-body');
+            if (!body) return;
+
+            if (panel.classList.contains('collapsed')) {
+                // 展开：先测量实际高度，再动画展开
+                body.style.maxHeight = body.scrollHeight + 'px';
+                body.style.opacity = '1';
+                panel.classList.remove('collapsed');
+                // 动画结束后移除 maxHeight 限制
+                body.addEventListener('transitionend', function handler() {
+                    body.style.maxHeight = 'none';
+                    body.removeEventListener('transitionend', handler);
+                });
+            } else {
+                // 折叠：先设置当前高度，再触发动画到0
+                body.style.maxHeight = body.scrollHeight + 'px';
+                // 强制回流
+                body.offsetHeight;
+                panel.classList.add('collapsed');
+            }
+        }
+
+        /* 页面加载时：移动端默认折叠 auth-panel */
+        (function initAuthPanelCollapse() {
+            if (window.innerWidth <= 720) {
+                const panel = document.querySelector('.auth-panel');
+                if (panel) {
+                    panel.classList.add('collapsed');
+                    const body = panel.querySelector('.auth-panel-body');
+                    if (body) {
+                        body.style.maxHeight = '0';
+                        body.style.opacity = '0';
+                    }
+                }
+            }
+        })();

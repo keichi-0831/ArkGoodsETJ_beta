@@ -108,26 +108,31 @@
         </div>
 
         <section class="auth-panel card">
-            <h2 style="margin-top: 0;">【云端帐号与同步】</h2>
+            <div class="auth-panel-header" onclick="toggleAuthPanel()">
+                <h2 style="margin-top: 0;">【云端帐号与同步】</h2>
+                <span class="auth-panel-toggle-icon">▼</span>
+            </div>
             <p id="auth-status">云端状态：未登录</p>
 
-            <div class="auth-row">
-                <input type="email" id="auth-email" placeholder="请输入邮箱（例如 123@qq.com）">
-                <input type="password" id="auth-password" placeholder="请输入密码">
-            </div>
+            <div class="auth-panel-body">
+                <div class="auth-row">
+                    <input type="email" id="auth-email" placeholder="请输入邮箱（例如 123@qq.com）">
+                    <input type="password" id="auth-password" placeholder="请输入密码">
+                </div>
 
-            <div class="auth-row auth-button-row">
-                <button onclick="registerWithEmailPassword()">注册</button>
-                <button onclick="loginWithEmailPassword()">登录</button>
-                <button onclick="logoutSupabase()">退出登录</button>
-            </div>
+                <div class="auth-row auth-button-row">
+                    <button onclick="registerWithEmailPassword()">注册</button>
+                    <button onclick="loginWithEmailPassword()">登录</button>
+                    <button onclick="logoutSupabase()">退出登录</button>
+                </div>
 
-            <div class="auth-row auth-button-row">
-                <button onclick="uploadAllLocalSavesToCloud()">上传全部本地存档到云端</button>
-                <button onclick="downloadAllCloudSavesToLocal()">从云端恢复全部存档</button>
-            </div>
+                <div class="auth-row auth-button-row">
+                    <button onclick="uploadAllLocalSavesToCloud()">上传全部本地存档到云端</button>
+                    <button onclick="downloadAllCloudSavesToLocal()">从云端恢复全部存档</button>
+                </div>
 
-            <p class="info-text auth-note">说明：本地仍然会自动保存到浏览器。云端同步请手动点击按钮，避免每秒自动保存时频繁写入数据库。当前版本暂不云同步肾码图片，只同步存档文字与表格数据。</p>
+                <p class="info-text auth-note">说明：本地仍然会自动保存到浏览器。云端同步请手动点击按钮，避免每秒自动保存时频繁写入数据库。当前版本暂不云同步肾码图片，只同步存档文字与表格数据。</p>
+            </div>
         </section>
 
         <p id="current-slot-display"
